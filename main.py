@@ -1,6 +1,5 @@
 import pygame
 import constants
-from border import DrawBorders
 from grid import Grid
 from rules import ConwayRule
 from set_state import SetState
@@ -11,7 +10,6 @@ clock = pygame.time.Clock()
 running = True
 
 grid = Grid(screen, pygame)
-border = DrawBorders(screen, pygame)
 play = False
 conway_rule = None
 dragging = False
@@ -43,7 +41,6 @@ while running:
             if event.key == pygame.K_SPACE:
                 play = not play
 
-    border._draw_border()
     if not is_grid_called:
         grid._draw_cells()
         is_grid_called = not is_grid_called
